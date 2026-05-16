@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Identity — Coach Somaiia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ======= ريست عام ======= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ======= الصفحة ======= */
+    body {
+      font-family: 'Tajawal', sans-serif;
+      direction: rtl;
+      background: #eef1f0;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    /* ======= الحاوية الرئيسية ======= */
+    .brand-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+      padding: 0 0 2rem;
+    }
+
+    /* ======= الهيدر ======= */
+    .brand-header {
+      text-align: center;
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    /* خط أخضر صغير تحت الهيدر */
+    .brand-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #2c6e6a, #7ecfc8);
+      border-radius: 2px;
+    }
+
+    /* label صغير فوق الاسم */
+    .label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #2c6e6a;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* الاسم الإنجليزي الكبير */
+    .coach-name {
+      font-family: 'Amiri', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+
+    /* الاسم العربي تحته */
+    .coach-arabic {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* ======= التاجلاين ======= */
+    .tagline-box {
+      text-align: center;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* خط أفقي مع الكلمة في المنتصف */
+    .tagline-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .tagline-line::before,
+    .tagline-line::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 0.5px;
+      background: #ddd;
+    }
+
+    .tagline-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #aaa;
+    }
+
+    /* الجملة الرئيسية */
+    .tagline-text {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+
+    /* الترجمة الإنجليزية */
+    .tagline-en {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    /* ======= الأعمدة الأربعة ======= */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;                        /* الفاصل بين الأعمدة */
+      background: #e0e6e4;             /* لون الفاصل */
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0 2rem 1.5rem;
+    }
+
+    .pillar {
+      background: #fff;
+      padding: 1.25rem 1rem;
+      position: relative;
+    }
+
+    /* الخط الملون فوق كل عمود */
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+    }
+    .pillar:nth-child(1)::before { background: linear-gradient(90deg, #7ecfc8, #2c6e6a); }
+    .pillar:nth-child(2)::before { background: #2c6e6a; }
+    .pillar:nth-child(3)::before { background: #1a3a4a; }
+    .pillar:nth-child(4)::before { background: linear-gradient(90deg, #1a3a4a, #2c6e6a); }
+
+    .pillar-label {
+      font-size: 10px;
+      color: #aaa;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .pillar-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .pillar-desc {
+      font-size: 11.5px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ======= الهوية البصرية (صف أفقي) ======= */
+    .visual-row {
+      display: grid;
+      grid-template-columns: auto 1px auto 1px 1fr;
+      background: #fff;
+      border: 0.5px solid #e0e6e4;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0 2rem 1.5rem;
+    }
+
+    /* الخط الفاصل الرأسي */
+    .vr-divider { background: #e0e6e4; }
+
+    /* كل قسم في الصف */
+    .vr-section { padding: 1.25rem 1.5rem; }
+
+    .vr-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+
+    /* ======= الألوان ======= */
+    .colors-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .color-swatch { text-align: center; }
+
+    .color-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0.5px solid #e0e6e4;
+      margin-bottom: 5px;
+    }
+
+    .color-name {
+      font-size: 9px;
+      color: #aaa;
+      white-space: nowrap;
+    }
+
+    /* ======= الخطوط ======= */
+    .font-display {
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .font-body {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* ======= تاجات الانطباع ======= */
+    .feel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .feel-tag {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ألوان التاجات */
+    .tag-1 { background: #e8f4f3; color: #0f5450; }
+    .tag-2 { background: #e4ecf0; color: #1a3a4a; }
+    .tag-3 { background: #d4ece9; color: #0c4a46; }
+
+    /* ======= البايو ======= */
+    .bio-box {
+      background: linear-gradient(135deg, #1a3a4a 0%, #2c6e6a 100%);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* علامة الاقتباس الزخرفية */
+    .bio-box::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-family: 'Amiri', serif;
+      font-size: 100px;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+    }
+
+    .bio-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+
+    .bio-text {
+      font-family: 'Amiri', serif;
+      font-size: 15px;
+      color: rgba(255,255,255,0.92);
+      line-height: 2;
+    }
+
+    .bio-detail {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 10px;
+    }
+
+    /* ==============================
+       RESPONSIVE — تابلت (768px)
+       ============================== */
+    @media (max-width: 768px) {
+
+      body { padding: 1rem 0.5rem; }
+
+      /* الأعمدة الأربعة → عمودين */
+      .pillars {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 0 1rem 1.5rem;
+      }
+
+      /* الهوية البصرية → عمود واحد */
+      .visual-row {
+        grid-template-columns: 1fr;
+        margin: 0 1rem 1.5rem;
+      }
+
+      /* الخطوط الفاصلة الرأسية تبقى أفقية */
+      .vr-divider {
+        height: 0.5px;
+        width: 100%;
+      }
+
+      .bio-box { margin: 0 1rem; }
+    }
+
+    /* ==============================
+       RESPONSIVE — موبايل (480px)
+       ============================== */
+    @media (max-width: 480px) {
+
+      body { padding: 0; }
+
+      .brand-wrap {
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .coach-name { font-size: 28px; }
+      .tagline-text { font-size: 20px; }
+
+      /* الأعمدة الأربعة → عمود واحد */
+      .pillars {
+        grid-template-columns: 1fr;
+        margin: 0 0 1.5rem;
+        border-radius: 0;
+      }
+
+      .visual-row {
+        margin: 0 0 1.5rem;
+        border-radius: 0;
+        border-right: none;
+        border-left: none;
+      }
+
+      .bio-box {
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="brand-wrap">
+
+    <!-- ======= الهيدر ======= -->
+    <div class="brand-header">
+      <span class="label">PERSONAL BRAND</span>
+      <div class="coach-name">Coach Somaiia</div>
+      <div class="coach-arabic">سمية عباس عبدالرحمن</div>
+    </div>
+
+    <!-- ======= التاجلاين ======= -->
+    <div class="tagline-box">
+      <div class="tagline-line">
+        <span class="tagline-label">tagline</span>
+      </div>
+      <div class="tagline-text">"حيث يبدأ الشفاء، تبدأ العلاقات"</div>
+      <div class="tagline-en">Where healing begins, relationships begin</div>
+    </div>
+
+    <!-- ======= الأعمدة الأربعة ======= -->
+    <div class="pillars">
+
+      <!-- عمود 1: التخصص -->
+      <div class="pillar">
+        <div class="pillar-label">التخصص</div>
+        <div class="pillar-title">كوتشينج العلاقات الأسرية</div>
+        <div class="pillar-desc">دعم النساء والأسر على بناء علاقات صحية وشفاء القلوب</div>
+      </div>
+
+      <!-- عمود 2: الأسلوب -->
+      <div class="pillar">
+        <div class="pillar-label">الأسلوب</div>
+        <div class="pillar-title">روحاني وإيماني</div>
+        <div class="pillar-desc">تجمع بين العلم النفسي والمنهج الإسلامي في كل جلسة</div>
+      </div>
+
+      <!-- عمود 3: الجمهور -->
+      <div class="pillar">
+        <div class="pillar-label">الجمهور</div>
+        <div class="pillar-title">النساء والأسر المسلمة</div>
+        <div class="pillar-desc">كل من يبحث عن علاقة أكثر وعياً ورحمةً واستقراراً</div>
+      </div>
+
+      <!-- عمود 4: الوعد -->
+      <div class="pillar">
+        <div class="pillar-label">الوعد</div>
+        <div class="pillar-title">التحول الحقيقي</div>
+        <div class="pillar-desc">تغيير ملموس في الحياة اليومية والعلاقات</div>
+      </div>
+
+    </div>
+    <!-- نهاية الأعمدة -->
+
+    <!-- ======= الهوية البصرية ======= -->
+    <div class="visual-row">
+
+      <!-- الألوان -->
+      <div class="vr-section">
+        <div class="vr-label">COLORS</div>
+        <div class="colors-row">
+          <div class="color-swatch">
+            <div class="color-circle" style="background:#1a3a4a;"></div>
+            <div class="color-name">أزرق داكن</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-circle" style="background:#2c6e6a;"></div>
+            <div class="color-name">زمردي</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-circle" style="background:#7ecfc8;"></div>
+            <div class="color-name">فيروزي</div>
+          </div>
+          <div class="color-swatch">
+            <div class="color-circle" style="background:#f7f9f8;"></div>
+            <div class="color-name">أبيض دافئ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vr-divider"></div>
+
+      <!-- الخطوط -->
+      <div class="vr-section">
+        <div class="vr-label">FONTS</div>
+        <div class="font-display">Amiri</div>
+        <div class="font-body">Tajawal للنصوص</div>
+      </div>
+
+      <div class="vr-divider"></div>
+
+      <!-- الانطباع المطلوب -->
+      <div class="vr-section" style="flex:1;">
+        <div class="vr-label">BRAND FEELINGS</div>
+        <div class="feel-tags">
+          <span class="feel-tag tag-1">موثوقة</span>
+          <span class="feel-tag tag-2">دافئة</span>
+          <span class="feel-tag tag-1">متخصصة</span>
+          <span class="feel-tag tag-3">إيمانية</span>
+          <span class="feel-tag tag-2">محترفة</span>
+          <span class="feel-tag tag-1">مُلهِمة</span>
+        </div>
+      </div>
+
+    </div>
+    <!-- نهاية الهوية البصرية -->
+
+    <!-- ======= البايو ======= -->
+    <div class="bio-box">
+      <div class="bio-label">BIO</div>
+      <div class="bio-text">
+        كوتش علاقات وأخصائية إرشاد نفسي وأسري <br>
+        أساعدك لتبني علاقة أكثر وعياً ورحمةً — من منظور إسلامي وعلمي<br>
+        جلسات فردية · ورش · برامج تدريبية
+      </div>
+      <div class="bio-detail">
+        📍 أونلاين | مدينة 6 أكتوبر &nbsp;·&nbsp; coachsomaiia@gmail.com
+      </div>
+    </div>
+    <!-- نهاية البايو -->
+
+  </div>
+  <!-- نهاية الحاوية الرئيسية -->
+
+</body>
+</html>
